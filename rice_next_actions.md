@@ -4,12 +4,12 @@ current action:
 
 later actions:
 
-
 completed actions:
 
 - [x] Colocar um indicador OSD para o screen recording ao iniciar/terminar
 - [x] Quando estiver em modo power-saver colocar o wallpaper.default (ver em settings.toml) caso o wallpaper atual for um video
 - [x] Fazer que o meu variables.lua troque o radius das barras.
+- [x] fazer um alias para o yay -S, e yay -Rns, para cada instalação/deleção o pacote seja adicionado/removido de uma lista)
 
 
 how to use:

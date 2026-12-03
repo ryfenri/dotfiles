@@ -61,6 +61,6 @@ hyprpm enable scrolloverview
 ### Dynamic Cursors
 
 ```bash
-hyprpm add https://github.com/virtcode/dynamic-cursors
+hyprpm add https://github.com/virtcode/hypr-dynamic-cursors
 hyprpm enable dynamic-cursors
 ```
