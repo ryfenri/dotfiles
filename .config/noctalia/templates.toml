@@ -1,0 +1,8 @@
+[theme.templates.user.helium]
+input_path = "helium/manifest.json"
+output_path = "~/.cache/noctalia/helium/theme/manifest.json"
+post_hook = "bash ~/.config/noctalia/helium/apply.sh"
+
+[theme.templates.user.stylus]
+input_path = "stylus/youtube.css"
+output_path = "~/.cache/noctalia/youtube.css"

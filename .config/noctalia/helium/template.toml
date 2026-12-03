@@ -1,0 +1,8 @@
+[catalog.helium]
+name     = "Helium"
+category = "browser"
+
+[templates.helium]
+input_path  = "manifest.json"                              # a file in this directory
+output_path = "$XDG_CACHE_HOME/noctalia/helium/theme/manifest.json"
+post_hook = "bash '{{ config_dir }}/apply.sh'"

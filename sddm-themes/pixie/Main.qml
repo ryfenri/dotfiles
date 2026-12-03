@@ -159,6 +159,8 @@ FocusScope {
     property color baseColor: config.backgroundColor
     property color surfaceColor: Qt.lighter(baseColor, 1.3)
     property color surfaceVariantColor: Qt.lighter(baseColor, 1.6)
+    readonly property color resolvedTextColor: Qt.color(config.textColor || "#E3E3DC")
+    readonly property color softGrayTextColor: Qt.rgba(resolvedTextColor.r * 0.72, resolvedTextColor.g * 0.72, resolvedTextColor.b * 0.72, 1.0)
     property bool uiReady: config.autoColor !== "true" || colorExtractor.processed
 
     Rectangle {
@@ -382,7 +384,7 @@ FocusScope {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 72
-        spacing: 8 // <--- ALTERA AQUI a distância entre avatar, username e Enter Password
+        spacing: 8
         z: 10
 
         Behavior on opacity { NumberAnimation { duration: 220 } }
@@ -502,7 +504,7 @@ FocusScope {
                     }
                     return cleanName(sddm.lastUser ? sddm.lastUser : "User");
                 }
-                color: "white"
+                color: resolvedTextColor
                 font.pixelSize: 24
                 font.weight: Font.Bold
                 font.family: activeFontRegular
@@ -519,33 +521,6 @@ FocusScope {
             Behavior on scale { NumberAnimation { duration: 100 } }
         }
 
-	/*
-        Button {
-	    id: showPasswordButton
-            visible: !container.passwordRevealed
-            Layout.alignment: Qt.AlignHCenter
-            Layout.preferredHeight: 30
-            padding: 6
-	    onClicked: container.revealPassword()
-
-	    /*
-            background: Rectangle {
-                radius: 17
-                color: showPasswordButton.pressed ? surfaceVariantColor : surfaceColor
-                border.width: 1
-                border.color: container.extractedAccent
-            }
-
-            contentItem: Text {
-                text: "Enter Password"
-                color: "gray"
-                font.pixelSize: 14
-                font.family: activeFontRegular
-                horizontalAlignment: Text.AlignHCenter
-                verticalAlignment: Text.AlignVCenter
-            }
-        }
-	*/
         Item {
             id: showPasswordTrigger
             Layout.alignment: Qt.AlignHCenter
@@ -556,8 +531,8 @@ FocusScope {
                 id: enterPasswordLabel
                 anchors.centerIn: parent
                 text: "Enter Password"
-                color: "gray"
-                opacity: enterPasswordMouseArea.pressed ? 0.5 : 0.85
+                color: container.softGrayTextColor
+                opacity: enterPasswordMouseArea.pressed ? 0.5 : 0.9
                 font.pixelSize: 14
                 font.family: activeFontRegular
             }
@@ -593,7 +568,6 @@ FocusScope {
             NumberAnimation { target: centerAuthBlock; property: "anchors.horizontalCenterOffset"; to: 0; duration: 50; easing.type: Easing.InOutQuad }
         }
 
-        // Nome do utilizador acima do campo de password (clicável para trocar utilizador se houver mais de 1)
         Item {
             Layout.alignment: Qt.AlignHCenter
             Layout.preferredWidth: centerUserLabel.width + 28
@@ -615,7 +589,7 @@ FocusScope {
                     }
                     return cleanName(sddm.lastUser ? sddm.lastUser : "User");
                 }
-                color: "white"
+                color: resolvedTextColor
                 font.pixelSize: 22
                 font.weight: Font.Bold
                 font.family: activeFontRegular
@@ -632,7 +606,6 @@ FocusScope {
             }
         }
 
-        // Campo de password + botão redondo de login
         RowLayout {
             Layout.alignment: Qt.AlignHCenter
             spacing: 10
@@ -649,7 +622,7 @@ FocusScope {
                 Layout.preferredHeight: 48
                 horizontalAlignment: Text.AlignHCenter
                 font.pixelSize: 18
-                color: "white"
+                color: resolvedTextColor
                 enabled: container.passwordRevealed && !container.isLoggingIn
                 activeFocusOnTab: container.passwordRevealed
 
@@ -663,11 +636,11 @@ FocusScope {
 
                 Text {
                     text: "Enter Password"
-                    color: "gray"
+                    color: container.softGrayTextColor
                     font.pixelSize: 16
                     visible: !parent.text
                     anchors.centerIn: parent
-                    opacity: 0.5
+                    opacity: 0.65
                 }
 
                 onAccepted: container.doLogin()
@@ -698,7 +671,6 @@ FocusScope {
             }
         }
 
-        // Seletor de sessão (Hyprland, GNOME, etc.)
         Rectangle {
             id: sessionPill
             visible: typeof sessionModel !== "undefined" && sessionModel.count > 0
@@ -734,7 +706,7 @@ FocusScope {
                         }
                         return "Hyprland";
                     }
-                    color: "white"
+                    color: resolvedTextColor
                     font.pixelSize: 13
                     font.weight: Font.Medium
                 }
@@ -955,7 +927,7 @@ FocusScope {
                             var mIdx = sessionModel.index(index, 0);
                             var n = sessionModel.data(mIdx, Qt.UserRole + 4);
                             var d = sessionModel.data(mIdx, Qt.DisplayRole);
-                            var f = sessionModel.data(mIdx, Qt.UserRole + 2);
+                            var f = sessionModel.data(modelIdx, Qt.UserRole + 2);
                             return cleanName(n ? n : (d ? d : f));
                         }
                         color: isCurrent ? "white" : (hovered ? "#DDDDDD" : "#AAAAAA")

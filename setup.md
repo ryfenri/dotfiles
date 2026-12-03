@@ -15,6 +15,10 @@ Files:
 - state.toml
 
 Copy the script for the sddm pixie theme from *.config/noctalia* and paste into your own *.config/noctalia* folder
+Alternately, copy the config.toml inside .config/noctalia to your own .config/noctalia.
+
+>[!NOTE]
+> Remember to change the API keys to your own
 
 ## Display Manager
 
@@ -47,9 +51,16 @@ sudo pacman -S tesseract tesseract-data-eng tesseract-data-por
 
 ## Hyprland Plugins
 
-### Gloview
+### Scrolloverview
 
 ```bash
-hyprpm add https://github.com/fedsfarm/gloview
-hyprpm enable gloview
+hyprpm add https://github.com/yayuuu/hyprland-scroll-overview
+hyprpm enable scrolloverview
+```
+
+### Dynamic Cursors
+
+```bash
+hyprpm add https://github.com/virtcode/dynamic-cursors
+hyprpm enable dynamic-cursors
 ```

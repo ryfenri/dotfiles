@@ -14,7 +14,7 @@ color_numbering = "0.96,0.2,0.28,1"
 color_rectangle = "0.96,0.2,0.28,1"
 color_text = "0.96,0.2,0.28,1"
 fill = "off"
-tool = "arrow"
+tool = "text"
 toolbar_positions = "{\"eDP-1\":{\"x\":466.5859375,\"y\":13.42578125}}"
 width_arrow = "6"
 width_blur = "32"
@@ -36,8 +36,8 @@ calendar_credentials_v1 = true
 sort = "category_asc"
 
 [theme_templates]
-applied_builtin_ids = "gtk3 gtk4 hyprland kitty qt"
-applied_community_ids = "antigravity neovim obsidian vscode yazi zen-browser"
+applied_builtin_ids = "gtk3 gtk4 hyprland kitty luciole qt"
+applied_community_ids = "antigravity meiro neovim obsidian ungoogled-chromium vivaldi vscode yazi zen-browser"
 
 [wallpaper_panel]
 flatten = false

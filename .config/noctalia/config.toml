@@ -1,0 +1,616 @@
+[bar]
+order = [ "bottom", "main", "top", "right", "alone", "minimal", "minimal_bottom", "minimal_right", "minimal_hover" ]
+
+    [bar.alone]
+    background_opacity = 0.72
+    center = [ "brightness", "clock", "audio_visualizer" ]
+    enabled = false
+    end = [ "power_profile", "network", "bluetooth", "volume", "battery", "session" ]
+    margin_ends = "24%"
+    radius = 32
+    start = [ "workspaces", "widget_2", "tray" ]
+
+        [bar.alone.dead_zone.actions]
+        middle = "panel-toggle control-center system"
+
+    [bar.bottom]
+    background_opacity = 0.72
+    center = []
+    enabled = false
+    end = []
+    layer = "auto"
+    margin_ends = 0
+    position = "bottom"
+    radius = 32
+    start = []
+    thickness = 16
+
+    [bar.main]
+    background_opacity = 0.72
+    center = [ "brightness", "clock", "spacer_5", "widget" ]
+    enabled = false
+    end = [ "recorder", "media", "power_profile", "network", "volume", "spacer_4", "battery", "spacer_3" ]
+    margin_ends = 0
+    position = "left"
+    radius = 32
+    start = [ "spacer_2", "workspaces", "tray", "keyboard_layout" ]
+    thickness = 42
+
+    [bar.minimal]
+    background_opacity = 0.72
+    center = [ "date" ]
+    end = [ "widget_3", "spacer_6", "battery" ]
+    margin_edge = 12
+    margin_ends = "39%"
+    radius = 32
+    start = [ "network", "recorder_2", "power_profile", "tray" ]
+
+        [bar.minimal.dead_zone.actions]
+        middle = "panel-toggle control-center system"
+
+    [bar.minimal_bottom]
+    auto_hide = true
+    background_opacity = 0.72
+    center = []
+    end = []
+    margin_ends = "23%"
+    position = "bottom"
+    radius = 32
+    reserve_space = false
+    show_on_workspace_switch = false
+    start = []
+    thickness = 10
+
+    [bar.minimal_hover]
+    auto_hide = true
+    background_opacity = 0.72
+    center = [ "keyboard_layout", "spacer_8", "bluetooth", "spacer_9", "session" ]
+    enabled = true
+    end = []
+    margin_ends = "46%"
+    radius = 32
+    reserve_space = false
+    show_on_workspace_switch = false
+    start = []
+
+    [bar.minimal_right]
+    auto_hide = true
+    background_opacity = 0.72
+    center = [ "brightness", "spacer_7", "volume" ]
+    enabled = true
+    end = []
+    margin_ends = "42%"
+    position = "right"
+    radius = 32
+    reserve_space = false
+    show_on_workspace_switch = false
+    start = []
+    thickness = 28
+
+    [bar.right]
+    background_opacity = 0.72
+    center = []
+    enabled = false
+    end = []
+    margin_ends = 0
+    position = "right"
+    radius = 32
+    start = []
+    thickness = 16
+
+        [bar.right.dead_zone.actions]
+        left = "panel-toggle control-center audio"
+        right = "none"
+
+    [bar.top]
+    background_opacity = 0.72
+    center = [ "trigger" ]
+    enabled = false
+    end = []
+    margin_ends = 0
+    radius = 32
+    start = []
+    thickness = 16
+
+        [bar.top.dead_zone.actions]
+        left = "panel-toggle control-center system"
+        right = "none"
+
+[brightness]
+minimum_brightness = 0.04999999888241291
+
+[control_center]
+shortcuts = []
+show_avatar_border = false
+show_session_button = false
+sidebar_section = "none"
+
+[desktop_widgets]
+schema_version = 2
+widget_order = []
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = true
+
+    [desktop_widgets.widget]
+
+[dock]
+enabled = false
+icon_size = 32
+reserve_space = false
+show_dots = true
+
+[hooks]
+battery_charging = "~/.config/hypr/scripts/state.sh off powersaverMode"
+battery_discharging = "~/.config/hypr/scripts/state.sh on powersaverMode"
+shutting_down = "toggle_server --stop"
+started = "noctalia msg plugin yuuto/arch-updater:service all check"
+wallpaper_changed = "~/.config/noctalia/apply_pixie_sddm_wallpaper.sh"
+
+[hot_corners]
+enabled = true
+
+    [hot_corners.bottom_left]
+    action = "command"
+    command = "noctalia msg panel-open control-center"
+
+    [hot_corners.bottom_right]
+    action = "command"
+    command = "antigravity"
+
+    [hot_corners.top_right]
+    action = "command"
+    command = "seanime-denshi"
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+
+    [idle.behavior.lock]
+    action = "lock"
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = false
+    timeout = 900.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 660.0
+
+[location]
+auto_locate = true
+
+[lockscreen]
+transition = [ "disc" ]
+transition_duration = 1400
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [
+    "lockscreen-widget-0000000000000007",
+    "lockscreen-widget-0000000000000003",
+    "lockscreen-login-box@eDP-1",
+    "lockscreen-widget-0000000000000002",
+    "lockscreen-widget-0000000000000008",
+    "lockscreen-widget-000000000000000a",
+    "lockscreen-widget-000000000000000b",
+    "lockscreen-login-box@HDMI-A-1"
+]
+
+    [lockscreen_widgets.grid]
+    cell_size = 8
+    major_interval = 4
+    visible = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "HDMI-A-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@HDMI-A-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@eDP-1"]
+    box_height = 70.0
+    box_width = 416.0
+    cx = 944.0
+    cy = 660.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@eDP-1".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 0.98
+        input_radius = 16.0
+        layout = "compact"
+        show_caps_lock = true
+        show_keyboard_layout = false
+        show_login_button = false
+        show_media = false
+        show_media_controls = true
+        show_password_reveal = true
+        show_session_buttons = false
+        show_unlock_hint = false
+        show_weather = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
+    box_height = 80.0
+    box_width = 208.0
+    cx = 944.0
+    cy = 756.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "weather"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
+        background = true
+        background_opacity = 0.8
+        background_padding = 10
+        background_radius = 12
+        shadow = true
+        show_forecast = false
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000003]
+    box_height = 272.0
+    box_width = 416.0
+    cx = 944.0
+    cy = 468.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000003.settings]
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000007]
+    box_height = 496.0
+    box_width = 1360.0
+    cx = 1920.0
+    cy = 1080.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.5235987901687622
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000007.settings]
+        background_opacity = 0.25
+        opacity = 1.0
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000008]
+    box_height = 496.0
+    box_width = 1360.0
+    cx = 15.10272216796875
+    cy = 0.0
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = -0.5235987901687622
+    type = "label"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000008.settings]
+        background_opacity = 0.25
+        opacity = 1.0
+        title = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000000a]
+    box_height = 160.0
+    box_width = 320.0
+    cx = 944.0
+    cy = 438.5
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000000a.settings]
+        background = false
+        center_text = true
+        format = "{:%H:%M}"
+        timezone = ""
+
+    [lockscreen_widgets.widget.lockscreen-widget-000000000000000b]
+    box_height = 32.0
+    box_width = 128.0
+    cx = 944.0
+    cy = 516.048583984375
+    output = "eDP-1"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-000000000000000b.settings]
+        background = false
+        center_text = true
+        font_family = "JetBrainsMono Nerd Font"
+        format = "{:%a,  %b  %d}"
+
+[nightlight]
+enabled = true
+
+[notification]
+newest_on_edge = true
+show_app_name = false
+
+[osd]
+offset_y = 12
+position_vertical = "center_right"
+
+[plugin_settings."alexander/screen-toolkit"]
+selected-ocr-lang = "eng+por"
+
+[plugin_settings."aristides/udiskie"]
+manager_placement = "attached"
+
+[plugin_settings."ashur-d/wallpaper-widget"]
+hub_placement = "attached"
+
+[plugin_settings."fel/ocr"]
+languages = "eng+por"
+
+[plugin_settings."noctalia/notes"]
+notes_dir = "/tmp/Notes"
+panel_placement = "attached"
+
+[plugin_settings."noctalia/screen_recorder"]
+glyph_idle = "circle"
+glyph_pending = "circle-dot"
+glyph_recording = "circle-dot-filled"
+
+[plugin_settings."noctalia/wallhaven"]
+api_key = ""
+
+[plugin_settings."yuuto/arch-updater"]
+auto_check_hours = 12
+panel_placement = "floating"
+panel_position = "center"
+
+[plugins]
+enabled = [
+    "yuuto/arch-updater",
+    "noctalia/wallhaven",
+    "aristides/udiskie",
+    "noctalia/screen_recorder",
+    "vn1k/cursor",
+    "noctalia/mpvpaper",
+    "noctalia/lyrics",
+    "pulser/hover-widgets"
+]
+
+[shell]
+avatar_path = "/home/ry/Pictures/takagi-casual.jpg"
+button_borders = false
+card_borders = false
+font_family = "Open Sans"
+panel_anchor_bar = "minimal_bottom"
+password_style = "random"
+polkit_agent = true
+popup_borders = false
+screen_time_enabled = true
+
+    [shell.launcher]
+    categories = false
+    category_icons_only = true
+    layout = "simple"
+    provider_prefix = ">"
+    show_session_button = false
+    show_settings_button = false
+    width = 680
+
+    [shell.panel]
+    clipboard_placement = "attached"
+    control_center_position = "center"
+    launcher_placement = "attached"
+    launcher_position = "auto"
+    polkit_placement = "attached"
+
+    [shell.screen_corners]
+    enabled = true
+
+    [shell.screenshot]
+    directory = "/home/ry/Pictures/Screenshots"
+    skip_annotate_on_copy_save = true
+
+    [shell.session]
+    grid_columns = 1
+    show_shortcuts = false
+
+        [[shell.session.actions]]
+        action = "lock"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "1"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "logout"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "2"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "lock_and_suspend"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "3"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "reboot"
+        countdown_seconds = 0.0
+        enabled = true
+        shortcut = "4"
+        variant = "default"
+
+        [[shell.session.actions]]
+        action = "command"
+        command = "poweroff"
+        countdown_seconds = 0.0
+        enabled = true
+        glyph = "power"
+        label = "Shut Down"
+        shortcut = "5"
+        variant = "destructive"
+
+[theme]
+builtin = "Ayu"
+community_palette = "ADW"
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "vibrant"
+
+    [theme.templates]
+    builtin_ids = [ "gtk3", "gtk4", "hyprland", "kitty", "luciole", "qt" ]
+    community_ids = [ "antigravity", "meiro", "zen-browser", "neovim", "obsidian", "vscode", "yazi" ]
+
+        [theme.templates.user.helium]
+        input_path = "helium/manifest.json"
+        output_path = "~/.cache/noctalia/helium/theme/manifest.json"
+        post_hook = "bash ~/.config/noctalia/helium/apply.sh"
+
+        [theme.templates.user.stylus]
+        input_path = "stylus/youtube.css"
+        output_path = "~/.cache/noctalia/youtube.css"
+
+[wallpaper]
+directory = "/home/ry/Pictures/Wallpapers"
+transition = [ "crt", "disc", "golden", "honeycomb", "melt", "stripes", "wipe", "zoom" ]
+
+    [wallpaper.default]
+    path = "/home/ry/Pictures/Wallpapers/acheron.jpg"
+
+    [wallpaper.last]
+    path = "/home/ry/Pictures/Wallpapers/acheron.jpg"
+
+    [wallpaper.monitors.HDMI-A-1]
+    path = "/home/ry/Pictures/Wallpapers/anime-girl6.jpg"
+
+    [wallpaper.monitors.eDP-1]
+    path = "/home/ry/Pictures/Wallpapers/acheron.jpg"
+
+[widget.audio_visualizer]
+mirrored = false
+
+[widget.battery]
+display_mode = "graphic"
+
+[widget.brightness]
+show_tooltip = false
+
+[widget.clock]
+anchor = true
+format = "{:%H:%M %a %d}"
+
+[widget.date]
+font_family = "Google Sans"
+font_weight = 600
+format = "{:%H:%M}"
+scale = 1.25
+
+[widget.keyboard_layout]
+hide_when_single_layout = true
+peek = true
+
+[widget.network]
+peek = true
+
+[widget.recorder]
+type = "noctalia/screen_recorder:recorder"
+
+[widget.recorder_2]
+type = "noctalia/screen_recorder:recorder"
+
+[widget.spacer_2]
+type = "spacer"
+
+[widget.spacer_3]
+type = "spacer"
+
+[widget.spacer_4]
+length = 10
+type = "spacer"
+
+[widget.spacer_5]
+custom_label = "󰇘"
+enabled = false
+length = 5
+type = "spacer"
+
+[widget.spacer_6]
+length = 12
+type = "spacer"
+
+[widget.spacer_7]
+type = "spacer"
+
+[widget.spacer_8]
+length = 15
+type = "spacer"
+
+[widget.spacer_9]
+length = 15
+type = "spacer"
+
+[widget.trigger]
+show_glyph = false
+type = "ry/hoverpanel:trigger"
+
+[widget.volume]
+show_tooltip = false
+
+[widget.widget]
+type = "yuuto/arch-updater:widget"
+
+[widget.widget_2]
+type = "yuuto/arch-updater:widget"
+
+[widget.widget_3]
+type = "yuuto/arch-updater:widget"
+
+[widget.workspaces]
+active_pill_size = 3.25
+capsule = true
+pill_scale = 0.7000000000000001
+show_labels = false
+show_tooltip = false
