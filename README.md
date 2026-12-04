@@ -9,7 +9,7 @@
 ## Components
 
 - **WM:** [hyprland](https://hypr.land/)
-- **OS:** [CachyOS](https://cachyos.org/))
+- **OS:** [CachyOS](https://cachyos.org/)
 - **Terminal:** [kitty](https://sw.kovidgoyal.net/kitty/)
 - **Shell:** [zsh](https://wiki.archlinux.org/title/Zsh)
 - **File Manager:** [Luciole](https://noctalia.dev/luciole)
