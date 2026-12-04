@@ -8,13 +8,13 @@
 
 ## Components
 
-- **WM:** [hyprland](https://hyprland.org/)
-- **OS:** [arch linux](https://endeavouros.com/)
+- **WM:** [hyprland](https://hypr.land/)
+- **OS:** [CachyOS](https://cachyos.org/))
 - **Terminal:** [kitty](https://sw.kovidgoyal.net/kitty/)
 - **Shell:** [zsh](https://wiki.archlinux.org/title/Zsh)
 - **File Manager:** [Luciole](https://noctalia.dev/luciole)
 - **Desktop Shell**: [noctalia-shell](https://noctalia.dev/shell)
-- **Compositor:** [hyprland](https://github.com/hyprwm/Hyprland)
+- **Compositor:** [hyprland](https://hypr.land/)
 
 ## Preview
 
