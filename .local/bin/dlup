@@ -1,0 +1,65 @@
+#!/usr/bin/bash
+
+to=""
+from=""
+text=""
+output=false
+
+while [[ $# -gt 0 ]]; do
+	case "$1" in
+		-t|--to|--target)
+			to="$2"
+			shift 2
+			;;
+		-f|--from|--source)
+			from="$2"
+			shift 2
+			;;
+		-o|--output)
+			output=true
+			shift
+			;;
+		*)
+			text+="${text:+ }$1"
+			shift
+			;;
+	esac
+done
+
+if [[ -z "$text" ]]; then
+	echo "Text to translate is required"
+	exit 1
+fi
+
+if [[ -z "$to" ]]; then
+	to="PT"
+fi
+
+
+if [[ -z "$from" ]]; then
+	from="EN"
+fi
+
+if [[ -z "$DEEPL_API_KEY" ]]; then
+	echo "Error: DEEPL_API_KEY is not set"
+	exit 1
+fi
+
+response=$(curl -s -X POST "https://api-free.deepl.com/v2/translate" \
+	-H "Authorization: DeepL-Auth-Key $DEEPL_API_KEY" \
+	-H "Content-Type: application/json" \
+	-d "$(jq -n \
+		--arg text "$text" \
+		--arg to "${to^^}" \
+		--arg from "${from^^}" \
+		'{
+			text: [$text],
+			target_lang: $to,
+			source_lang: $from
+		}')")
+
+if [[ "$output" = true ]]; then
+	echo "$response" | jq -r '.translations[].text'
+else
+	echo "$response" | jq -r '.translations[].text' | wl-copy
+fi

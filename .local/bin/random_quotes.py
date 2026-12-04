@@ -19,7 +19,7 @@ def main():
             "Abandoning your uniqueness is equivalent to dying",
             "But won't it be hilarious if a normie sings that?",
         ],
-        "kyotosplit": [
+        "From Musics": [
             "dias iguais",
             "last fall of love",
             "uma dose de virtual love"

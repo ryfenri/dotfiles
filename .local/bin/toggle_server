@@ -1,0 +1,35 @@
+#!/usr/bin/bash
+
+send_notification() {
+	state="$1"
+
+	noctalia msg osd-show server "Server is $state"
+}
+
+stop_server() {
+	sudo systemctl stop httpd
+	send_notification "inactive"
+}
+
+start_server() {
+	sudo systemctl start httpd
+	send_notification "active"
+}
+
+state=$(systemctl is-active httpd)
+
+case "$1" in
+	-s|--stop)
+		stop_server
+		exit 0
+		;;
+	*)
+		;;
+esac
+
+if [[ "$state" == "active" ]]; then
+	stop_server
+else
+	start_server
+fi
+

@@ -1,0 +1,63 @@
+#!/bin/bash
+
+# From Kessoku Band, a tool that pulls separate pieces (file, icon, desktop entry) together
+
+appimages_folder="$HOME/.local/opt/appimages"
+applications_folder="$HOME/.local/share/applications"
+icon_folder="$HOME/.local/share/icons"
+
+downloaded_appimage_path="$1"
+name="$2"
+categories="${3:-Utility;}"
+
+if [[ -z "$downloaded_appimage_path" || -z "$name" ]]; then
+	script_name=$(echo "$0" | awk -F/ '{print $NF}')
+	echo "Usage: $script_name <file.AppImage> <name> [categories]"
+	exit 1
+fi
+
+if [[ ! -f "$downloaded_appimage_path" ]]; then
+	echo "File not found: $downloaded_appimage_path"
+	exit 1
+fi
+
+lower_name="${name,,}"
+downloaded_appimage_realpath="$(realpath "$downloaded_appimage_path")"
+appimage_dest="$appimages_folder/${downloaded_appimage_realpath##*/}"
+
+mkdir -p "$appimages_folder" "$applications_folder" "$icon_folder"
+mv "$downloaded_appimage_realpath" "$appimage_dest"
+chmod +x "$appimage_dest"
+
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+cd "$tmp" || exit 1
+
+echo "[1/3] Extracting AppImage"
+"$appimage_dest" --appimage-extract >/dev/null 2>&1 || echo "  extraction failed (is fuse2 installed?)"
+
+echo "[2/3] Looking for an icon"
+icon="$(find -L squashfs-root -maxdepth 1 -name '*.svg' | head -n 1)"
+[[ -z "$icon" ]] && icon="$(find -L squashfs-root -maxdepth 1 -name '*.png' | head -n 1)"
+
+icon_line=""
+if [[ -n "$icon" ]]; then
+	icon_dest="$icon_folder/${lower_name}.${icon##*.}"
+	cp -L "$icon" "$icon_dest"
+	icon_line="Icon=${icon_dest}"
+else
+	echo "  no icon found, the launcher entry will have none"
+fi
+
+echo "[3/3] Writing .desktop file"
+cat > "$applications_folder/${lower_name}.desktop" <<EOF
+[Desktop Entry]
+Name=${lower_name^}
+Exec="${appimage_dest}"
+${icon_line}
+Type=Application
+Categories=${categories}
+Terminal=false
+EOF
+
+echo "Done: $applications_folder/${lower_name}.desktop"
