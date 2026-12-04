@@ -1,9 +1,11 @@
 current action:
 
 - [ ] Adicionar um argumento no onep dentro de .zshrc, para usar --set-upstream do git
-- [ ] Fazer um script ou algo para mudar a barra atual, por exemplo trocar estilos, deixar a barra em cima ou ter varias nas laterias.
 
 later actions:
+
+- [ ] Fazer um script ou algo para mudar a barra atual, por exemplo trocar estilos, deixar a barra em cima ou ter varias nas laterias.
+- [ ] Fazer um estilo que deixe tudo em quadrado (shell, windows, bar, launcher, etc) 
 
 completed actions:
 
