@@ -18,4 +18,5 @@
 
 ## Preview
 
-![Preview1](./assets/recording_20261203_231526.mp4)
+https://github.com/user-attachments/assets/c6b9cadc-89cc-4f84-baa5-5cd7bd2074c1
+
