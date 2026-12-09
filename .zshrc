@@ -11,6 +11,8 @@ plugins=(
 source $ZSH/oh-my-zsh.sh
 export FZF_DEFAULT_OPTS='--color=fg:7,bg:0,fg+:7,bg+:8,hl:3,pointer:7,marker:8'
 
+PATH="$PATH:$HOME/.local/bin"
+
 eval "$(zoxide init --cmd cd zsh)"
 eval "$(starship init zsh)"
 
@@ -58,6 +60,48 @@ function y() {
 	rm -f -- "$tmp"
 }
 
+function install_pkgs() {
+	local ret
+	local pkg
+	local packages="$HOME/dotfiles/packages"
+
+	sudo pacman -S "$@"
+	ret="$?"
+
+	case "$ret" in
+		0)
+			;;
+		2|130)
+			return "$ret"
+			;;
+		*)
+			echo "\033[1;33m==>\033[0m Found in the AUR"
+			yay -S "$@"
+			ret="$?"
+			;;
+	esac
+
+	if [[ "$ret" -eq 0 ]]; then
+		for pkg in "$@"; do
+			[[ "$pkg" == --* ]] && continue
+			grep -qxF -- "$pkg" "$packages" 2>/dev/null \
+				|| echo "$pkg" >> "$packages"
+		done
+	fi
+
+	return "$ret"
+}
+
+function uninstall_pkgs() {
+	local packages="$HOME/dotfiles/packages"
+
+	sudo pacman -Rns "$@"
+
+	for pkg in "$@"; do
+		sed -i "/^${pkg}[[:space:]]*$/d" "$packages"
+	done
+}
+
 # global
 alias -g C='| wl-copy'
 
@@ -79,12 +123,11 @@ alias v='nvim'
 alias cat='bat'
 alias noctalia-shell='qs -c noctalia-shell'
 
-# obsidian
-alias on="python3 ~/.local/bin/obsidian.py -n"
-alias os="python3 ~/.local/bin/obsidian.py -s"
-alias op="python3 ~/.local/bin/obsidian.py -p"
-
 alias obps=push_obsidian
 alias obpl=pull_obsidian
+
+alias s="yay -Ss"
+alias i=install_pkgs
+alias u=uninstall_pkgs
 
 fastfetch
