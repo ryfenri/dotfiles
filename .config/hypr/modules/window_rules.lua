@@ -102,6 +102,12 @@ hl.window_rule({
 
 -- Misc
 
+hl.window_rule({
+	match = { class = "dev.noctalia.Noctalia" },
+	opacity = "0.90 0.90",
+	center = true,
+	float = true
+})
 
 hl.window_rule({
 	match = { class = "hyprland-share-picker" },

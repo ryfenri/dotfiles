@@ -1,4 +1,4 @@
-local terminal    = os.getenv("TERMINAL")
+local terminal    = os.getenv("TERMINAL") or "kitty"
 local fileManager = terminal .. " yazi"
 local browser     = os.getenv("BROWSER")
 local launcher    = "noctalia msg panel-toggle launcher"
@@ -46,9 +46,9 @@ hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd(
 -- hl.bind(mainMod .. " + CTRL + TAB", hl.plugin.gloview.allworkspaces)
 
 -- ScrollOverview
--- hl.bind("SUPER + g", function()
---    hl.plugin.scrolloverview.overview("toggle all")
--- end)
+hl.bind(mainMod .. " + O", function()
+	hl.plugin.scrolloverview.overview("toggle all")
+end)
 
 -- Move focus with mainMod + vim keys
 hl.bind(mainMod .. " + H",  hl.dsp.focus({ direction = "left" }))

@@ -197,6 +197,8 @@ hl.config({
         follow_mouse = 1,
         sensitivity = -0.1, -- -1.0 - 1.0, 0 means no modification.
 
+		natural_scroll = true,
+
         touchpad = {
             natural_scroll = true,
 			scroll_factor = 0.8,
@@ -221,8 +223,10 @@ hl.gesture({
     action = "workspace"
 })
 
-hl.plugin.scrolloverview.gesture({ fingers = 4, direction = "up" })
-hl.plugin.scrolloverview.gesture({ fingers = 4, direction = "down" })
+if hl.plugin.scrolloverview then
+	hl.plugin.scrolloverview.gesture({ fingers = 4, direction = "up" })
+	hl.plugin.scrolloverview.gesture({ fingers = 4, direction = "down" })
+end
 
 hl.device({
     name        = "epic-mouse-v1",
@@ -233,31 +237,33 @@ hl.device({
 ---- PLUGINS ----
 -----------------
 
-hl.config({
-  plugin = {
-	scrolloverview = {
-		gesture_distance = 300, -- how far is the "max" for the gesture
-		scale = 0.5, -- preferred overview scale
-		workspace_gap = 80,
-		layout = "vertical", -- vertical, horizontal, or auto (per-monitor orientation)
-		wallpaper = 2, -- 0: global only, 1: per-workspace only, 2: both
-		wallpaper_layer = "auto", -- auto, background, or bottom
-		blur = true, -- blur only the main overview wallpaper
+if hl.plugin.scrolloverview then
+	hl.config({
+	  plugin = {
+		scrolloverview = {
+			gesture_distance = 300, -- how far is the "max" for the gesture
+			scale = 0.5, -- preferred overview scale
+			workspace_gap = 80,
+			layout = "vertical", -- vertical, horizontal, or auto (per-monitor orientation)
+			wallpaper = 2, -- 0: global only, 1: per-workspace only, 2: both
+			wallpaper_layer = "auto", -- auto, background, or bottom
+			blur = true, -- blur only the main overview wallpaper
 
-		shadow = {
-			enabled = true,
-			range = 50,
+			shadow = {
+				enabled = true,
+				range = 50,
+			},
 		},
-	},
-  },
-})
+	  },
+	})
+end
 
 if hl.plugin.dynamic_cursors then
   hl.config { plugin = { dynamic_cursors = {
     mode = "none",
     shake = {
       enabled = true,
-      threshold = 5.5, -- easier to trigger (default 6.0)
+      threshold = 6.0, -- easier to trigger (default 6.0)
 	  limit = 3.0,
       timeout = 1000,
     },

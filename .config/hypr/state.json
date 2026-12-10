@@ -1,6 +1,6 @@
 {
   "barRadius": true,
-  "blurBars": true,
+  "blurBars": false,
   "powersaverMode": false,
   "roundingBorder": true
 }
