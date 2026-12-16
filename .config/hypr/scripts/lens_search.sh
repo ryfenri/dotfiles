@@ -2,7 +2,10 @@
 
 set -euo pipefail
 
-resp=$(curl -sf -F 'files[]=@-;filename=shot.png;type=image/png' https://uguu.se/upload) \
+#resp=$(curl -sf -F 'files[]=@-;filename=shot.png;type=image/png' https://uguu.se/upload) \
+#  || { noctalia msg notification-show "Lens" "Upload failed"; exit 1; }
+
+resp=$(curl -sf -F 'files[]=@-;filename=shot.png;type=image/png' https://pomf.lain.la/upload.php) \
   || { noctalia msg notification-show "Lens" "Upload failed"; exit 1; }
 
 url=$(jq -r '.files[0].url // empty' <<< "$resp")
